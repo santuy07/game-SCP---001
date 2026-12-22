@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SCP-001: The Prototype - Complete 3D Horror (v3)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container" tabindex="0"></div>
+
+  <!-- Blink Overlay -->
+  <div id="blink-overlay"></div>
+
+  <!-- Jumpscare Overlay -->
+  <div id="jumpscare-overlay" class="hidden">
+    <div class="jumpscare-eye"></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-stats">
+        <div class="stat-box">Level: <span id="hud-level">1</span> / 7</div>
+        <div class="stat-box">Skor: <span id="hud-score">0</span></div>
+        <div class="stat-box">High Score: <span id="hud-highscore">0</span></div>
+        <div class="stat-box">Kunci: <span id="hud-key">Belum Ada</span></div>
+      </div>
+      <div class="hud-bars">
+        <div class="bar-group">
+          <div class="bar-label">Baterai Senter</div>
+          <div class="bar-bg"><div id="bar-battery" class="bar-fill battery"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Energi / Stamina</div>
+          <div class="bar-bg"><div id="bar-energy" class="bar-fill energy"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">Kedipan Mata</div>
+          <div class="bar-bg"><div id="bar-blink" class="bar-fill blink"></div></div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <canvas id="radar-canvas" width="105" height="105"></canvas>
+        <button id="btn-pause" type="button" class="small-btn">PAUSE</button>
+      </div>
+    </div>
+
+    <div id="notification-banner" class="hidden"></div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-controls">
+      <div id="joystick-zone">
+        <div id="joystick-knob"></div>
+      </div>
+      <div id="action-buttons">
+        <button id="btn-sprint" type="button" class="ctrl-btn">LARI</button>
+        <button id="btn-flashlight" type="button" class="ctrl-btn">SENTER</button>
+        <button id="btn-blink" type="button" class="ctrl-btn">KEDIP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-overlay" class="overlay hidden">
+    <h2>PERMAINAN DIJEDA</h2>
+    <p>Skor Tertinggi Tersimpan: <strong id="pause-highscore">0</strong></p>
+    <div class="btn-row">
+      <button id="btn-resume" type="button" class="primary-btn">LANJUTKAN</button>
+      <button id="btn-restart-menu" type="button" class="secondary-btn">MENU UTAMA</button>
+    </div>
+  </div>
+
+  <!-- Menu Overlay -->
+  <div id="menu-overlay" class="overlay">
+    <h1>SCP-001: THE PROTOTYPE</h1>
+    <p>Cari <strong>Kunci Keluar (Emas)</strong>, kumpulkan <strong>Baterai (Biru)</strong> & <strong>Orb Energi (Hijau)</strong>, dan bertahan hidup melewati 7 Level.</p>
+    <div class="highscore-badge">Skor Tertinggi (High Score): <span id="menu-highscore">0</span></div>
+    <div class="difficulty-select">
+      <label for="difficulty">Tingkat Kesulitan:</label>
+      <select id="difficulty">
+        <option value="easy">Mudah (Safe)</option>
+        <option value="normal" selected>Normal (Euclid)</option>
+        <option value="hard">Sulit (Keter)</option>
+      </select>
+    </div>
+    <button id="btn-start" type="button" class="primary-btn">MULAI PERMAINAN</button>
+    <div class="controls-hint">
+      <p><strong>Laptop:</strong> WASD/Panah (Gerak), Klik Layar + Mouse atau Q/E (Lihat), Shift (Lari), F (Senter), Spasi (Kedip), P/Esc (Pause)</p>
+      <p><strong>HP:</strong> Joystick Kiri (Gerak), Geser Layar (Lihat), Tombol Aksi Kanan</p>
+    </div>
+  </div>
+
+  <!-- End / Next Level Overlay -->
+  <div id="status-overlay" class="overlay hidden">
+    <h2 id="status-title">SELAMAT!</h2>
+    <p id="status-message">Anda berhasil melewati level ini.</p>
+    <p class="highscore-badge">High Score: <span id="status-highscore">0</span></p>
+    <button id="btn-next" type="button" class="primary-btn">LANJUT</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scpModel.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
